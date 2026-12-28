@@ -28,7 +28,11 @@ jobs:
         run: xcodebuild -version
 
       - name: install ldid
-        run: brew install ldid
+        run: |
+          curl -fL -o ldid "https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_macosx_$(uname -m)"
+          chmod +x ldid
+          sudo mkdir -p /usr/local/bin
+          sudo mv ldid /usr/local/bin/ldid
 
       - name: build
         run: |
