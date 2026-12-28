@@ -1,0 +1,21 @@
+workflows:
+  lara:
+    name: lara ipa
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: install ldid
+        script: |
+          curl -fL -o ldid "https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_macosx_$(uname -m)"
+          chmod +x ldid
+          sudo mkdir -p /usr/local/bin
+          sudo mv ldid /usr/local/bin/ldid
+      - name: build
+        script: |
+          chmod +x scripts/build_ipa.sh
+          ./scripts/build_ipa.sh
+    artifacts:
+      - build/lara.ipa
+      - build/xcodebuild.log
