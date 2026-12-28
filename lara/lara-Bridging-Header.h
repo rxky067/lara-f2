@@ -24,7 +24,7 @@
 #import "screentime.h"
 #import "classes/cyanide_home/CHome.h"
 
-// === Runtime patcher (new) ===
+// === Runtime patcher modules ===
 #import "targets_116.h"
 #import "process_attach.h"
 #import "process_rw.h"
