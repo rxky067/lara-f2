@@ -23,6 +23,16 @@
 #import "ota.h"
 #import "screentime.h"
 #import "classes/cyanide_home/CHome.h"
+
+// === Runtime patcher (new) ===
+#import "targets_116.h"
+#import "process_attach.h"
+#import "process_rw.h"
+#import "patch_engine.h"
+#import "process_scan.h"
+#import "process_image.h"
+#import "runtime_hook.h"
+
 void cy_clear_external_proc(void);
 void cy_quiesce_external_proc(void);
 void cy_resume_external_proc(void);
