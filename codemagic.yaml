@@ -15,7 +15,11 @@ workflows:
       - name: build
         script: |
           chmod +x scripts/build_ipa.sh
-          ./scripts/build_ipa.sh
+          if ! ./scripts/build_ipa.sh; then
+            echo "===== BARIS ERROR ====="
+            grep -n -A5 -E "error:|Undefined symbols|ld: |commands failed" build/xcodebuild.log | head -150 || tail -80 build/xcodebuild.log
+            exit 1
+          fi
     artifacts:
       - build/lara.ipa
       - build/xcodebuild.log
