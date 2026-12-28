@@ -30,6 +30,7 @@ struct ContentView: View {
                 KRWSection
                 RCSection
                 ActionsSection
+                RuntimePatcherSection
                 DebugSection
                 InlineLogsSection
             }
@@ -333,6 +334,15 @@ struct ContentView: View {
                     exit(0)
                 })
             }
+        }
+    }
+    
+    private var RuntimePatcherSection: some View {
+        Section(header: HeaderLabel(text: "Runtime Patcher", icon: "wrench.and.screwdriver")) {
+            NavigationLink(destination: RuntimePatcherView()) {
+                Label("Open Runtime Patcher", systemImage: "link")
+            }
+            .disabled(!mgr.dsready)
         }
     }
     
