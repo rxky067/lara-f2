@@ -20,6 +20,8 @@ workflows:
             grep -n -A5 -E "error:|Undefined symbols|ld: |commands failed" build/xcodebuild.log | head -150 || tail -80 build/xcodebuild.log
             exit 1
           fi
+          cp build/lara.ipa build/lara_ipa.zip
     artifacts:
       - build/lara.ipa
+      - build/lara_ipa.zip
       - build/xcodebuild.log
