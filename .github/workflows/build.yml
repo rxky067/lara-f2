@@ -39,6 +39,23 @@ jobs:
           chmod +x scripts/build_ipa.sh
           ./scripts/build_ipa.sh
 
+      - name: show errors
+        if: failure()
+        run: |
+          if [ -f build/xcodebuild.log ]; then
+            grep -n -A5 -E "error:|Undefined symbols|BUILD FAILED|commands failed" build/xcodebuild.log | head -150 || tail -80 build/xcodebuild.log
+          else
+            echo "build/xcodebuild.log tidak ada"
+            ls -R build || true
+          fi
+
+      - name: upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: build/xcodebuild.log
+
       - name: upload artifact (PR only)
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
